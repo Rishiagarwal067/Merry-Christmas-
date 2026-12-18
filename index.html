@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Family! 🎄</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1f1a12 0%, #0b0b0d 65%);
+      color: #f7f1e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+    canvas#snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(20, 18, 15, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(212, 175, 55, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 2rem;
+      color: #f5d77f;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    p.subtitle {
+      font-size: 0.98rem;
+      color: #d8d0c0;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    button {
+      background: linear-gradient(135deg, #d4af37, #f5d77f);
+      color: #12100c;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+    button:active { transform: scale(0.96); }
+    .gift-message {
+      display: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      text-align: left;
+      animation: fadeIn 0.7s ease forwards;
+    }
+    .gift-message h2 {
+      color: #f5d77f;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .wish {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #d4af37;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .wish strong { color: #f5d77f; }
+    .footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: #b8ae99;
+      text-align: center;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main class="card">
+    <div class="badge">✨ December 2026 ✨</div>
+    <h1>Merry Christmas,<br>Agarwal Family! 🎄</h1>
+    <p class="subtitle">
+      No boring forwarded GIF this year—I built a little corner on the internet just for us.
+    </p>
+
+    <button id="openBtn" onclick="openGift()">🎁 Open Your Christmas Note</button>
+
+    <section id="message" class="gift-message">
+      <h2>With All My Love ❤️</h2>
+      <div class="wish"><strong>Papa &amp; Mummy:</strong> Thank you for always supporting every dream of mine and keeping our home full of warmth.</div>
+      <div class="wish"><strong>My Sisters:</strong> Wishing you both endless laughter, success, and the best year ahead (and fewer arguments!).</div>
+      <div class="wish"><strong>Bade Papa, Bua Ji &amp; Everyone:</strong> May this Christmas bring good health, happiness, and peace to our entire family.</div>
+      <div class="footer">— Made with love by Rishi</div>
+    </section>
+  </main>
+
+  <script>
+    function openGift() {
+      document.getElementById('message').style.display = 'block';
+      document.getElementById('openBtn').textContent = '✨ Merry Christmas! ✨';
+    }
+
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 60 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.5 + 1,
+        s: Math.random() * 1 + 0.4
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(245, 215, 127, 0.75)';
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        f.y += f.s;
+        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
